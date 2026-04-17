@@ -1,0 +1,2 @@
+2026-04-12 16:04:12 [INFO    ] etl.json — Generando 200 transacciones en data/json/transacciones.json
+2026-04-12 16:04:12 [INFO    ] etl.json —   → Archivo JSON creado: data/json/transacciones.json (132.8 KB)

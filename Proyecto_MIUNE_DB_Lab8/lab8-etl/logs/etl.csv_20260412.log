@@ -1,0 +1,4 @@
+2026-04-12 16:04:12 [INFO    ] etl.csv — Generando 50 productos en data/csv/productos_maestros.csv
+2026-04-12 16:04:12 [INFO    ] etl.csv —   → Archivo de productos creado: data/csv/productos_maestros.csv
+2026-04-12 16:04:12 [INFO    ] etl.csv — Generando 100 clientes en data/csv/clientes_maestros.csv
+2026-04-12 16:04:12 [INFO    ] etl.csv —   → Archivo de clientes creado: data/csv/clientes_maestros.csv

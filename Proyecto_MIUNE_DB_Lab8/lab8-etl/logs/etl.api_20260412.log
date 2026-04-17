@@ -1,0 +1,10 @@
+2026-04-12 16:03:53 [INFO    ] etl.api —   ↩ Modo SIMULADO (sin API key o API no disponible)
+2026-04-12 16:03:53 [INFO    ] etl.api —   ↩ Modo SIMULADO (sin API key o API no disponible)
+2026-04-12 16:03:53 [INFO    ] etl.api —   ↩ Modo SIMULADO (sin API key o API no disponible)
+2026-04-12 16:03:53 [INFO    ] etl.api —   → 3 tasas transformadas (base=USD, fecha=2024-01-15)
+2026-04-12 16:03:53 [WARNING ] etl.api —   Tasa no positiva para BAD: -5.0 — descartada
+2026-04-12 16:03:53 [INFO    ] etl.api —   → 2 tasas transformadas (base=USD, fecha=2024-01-15)
+2026-04-12 16:03:53 [WARNING ] etl.api —   Tasa inválida para MXN: diecisiete
+2026-04-12 16:03:53 [INFO    ] etl.api —   → 1 tasas transformadas (base=USD, fecha=2024-01-15)
+2026-04-12 16:04:13 [INFO    ] etl.api —   ↩ Modo SIMULADO (sin API key o API no disponible)
+2026-04-12 16:04:13 [INFO    ] etl.api —   → 15 tasas transformadas (base=USD, fecha=2026-04-12)

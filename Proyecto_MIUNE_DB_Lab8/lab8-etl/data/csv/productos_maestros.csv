@@ -1,0 +1,51 @@
+"sku","nombre","categoria","subcategoria","precio_lista","costo","unidad_medida","proveedor","pais_origen","activo","peso_kg"
+"SKU-00001","Producto Fitness 0001 Max","Deportes","Fitness",852.23,616.21,"CAJA","IKEA Supply","Colombia","false",15.984
+"SKU-00002","Producto Ficción 0002 Lite","Libros","Ficción",3280.21,1100.55,"PZA","Editorial Norte","EE.UU.","true",11.996
+"SKU-00003","Producto Frescos 0003 Plus","Alimentos","Frescos",2215.18,1503.59,"PAR","SportMax","EE.UU.","false",13.121
+"SKU-00004","Producto Natación 0004 Lite","Deportes","Natación",4436.64,2277.31,"PAR","SportMax","EE.UU.","false",17.021
+"SKU-00005","Producto Laptops 0005 Pro","Electrónica","Laptops",2740.05,2045.61,"CAJA","HomeStyle","Colombia","true",12.85
+"SKU-00006","Producto Frescos 0006 Plus","Alimentos","Frescos",4005.07,2147.71,"KG","Apple MX","Colombia","true",21.787
+"SKU-00007","Producto Snacks 0007 Plus","Alimentos","Snacks",3747.28,2128.0,"PAR","Samsung MX","México","true",19.258
+"SKU-00008","Producto Laptops 0008 Plus","Electrónica","Laptops",2274.58,1337.7,"PZA","SportMax","México","true",8.17
+"SKU-00009","Producto Técnicos 0009 Max","Libros","Técnicos",2506.18,1743.91,"PZA","IKEA Supply","China","true",2.115
+"SKU-00010","Producto Mujer 0010 Max","Ropa y Moda","Mujer",2598.74,1508.04,"KG","Editorial Norte","EE.UU.","false",15.156
+"SKU-00011","Producto Frescos 0011 Max","Alimentos","Frescos",2151.37,804.37,"LT","TechPro MX","China","true",12.343
+"SKU-00012","Producto Cámaras 0012 Max","Electrónica","Cámaras",4333.33,1416.84,"LT","TechPro MX","Colombia","true",14.502
+"SKU-00013","Producto Correr 0013 Pro","Deportes","Correr",639.81,218.99,"KG","IKEA Supply","Colombia","false",13.394
+"SKU-00014","Producto Infantiles 0014 Pro","Libros","Infantiles",2630.7,909.25,"LT","Apple MX","México","true",21.287
+"SKU-00015","Producto Técnicos 0015 Max","Libros","Técnicos",954.27,350.51,"LT","IKEA Supply","Colombia","false",13.73
+"SKU-00016","Producto Educativos 0016 Lite","Libros","Educativos",2204.62,1099.63,"PZA","Bimbo Proveedor","México","true",20.072
+"SKU-00017","Producto Cocina 0017 Lite","Hogar y Jardín","Cocina",2297.35,1269.74,"PZA","ModaGlobal","Colombia","true",2.254
+"SKU-00018","Producto Accesorios 0018 Pro","Ropa y Moda","Accesorios",1217.95,526.82,"CAJA","Bimbo Proveedor","China","true",0.958
+"SKU-00019","Producto Fitness 0019 Plus","Deportes","Fitness",3916.99,1348.96,"PZA","TechPro MX","China","true",23.905
+"SKU-00020","Producto Ficción 0020 Pro","Libros","Ficción",4581.32,3413.81,"PZA","IKEA Supply","Colombia","true",23.077
+"SKU-00021","Producto Correr 0021 Pro","Deportes","Correr",2244.1,705.69,"PAR","HomeStyle","EE.UU.","true",20.279
+"SKU-00022","Producto Cocina 0022 Plus","Hogar y Jardín","Cocina",3109.43,1188.08,"PAR","IKEA Supply","Alemania","true",0.415
+"SKU-00023","Producto Técnicos 0023 Lite","Libros","Técnicos",2821.12,1735.69,"KG","Bimbo Proveedor","Alemania","false",14.041
+"SKU-00024","Producto Natación 0024 Lite","Deportes","Natación",2373.45,1547.84,"LT","Apple MX","Alemania","true",2.667
+"SKU-00025","Producto Frescos 0025 Pro","Alimentos","Frescos",3834.11,1546.84,"LT","Samsung MX","México","true",19.911
+"SKU-00026","Producto Mujer 0026 Plus","Ropa y Moda","Mujer",3025.27,1055.58,"LT","TechPro MX","EE.UU.","true",22.395
+"SKU-00027","Producto Bebidas 0027 Pro","Alimentos","Bebidas",1172.75,645.32,"PZA","Editorial Norte","EE.UU.","true",11.483
+"SKU-00028","Producto Natación 0028 Max","Deportes","Natación",1098.17,638.13,"CAJA","Samsung MX","Alemania","true",11.189
+"SKU-00029","Producto Muebles 0029 Plus","Hogar y Jardín","Muebles",1389.2,753.2,"KG","TechPro MX","EE.UU.","true",0.999
+"SKU-00030","Producto Educativos 0030 Max","Libros","Educativos",3161.55,1310.21,"CAJA","Zara Supply","Alemania","true",6.291
+"SKU-00031","Producto Ficción 0031 Plus","Libros","Ficción",4066.82,1855.57,"KG","TechPro MX","México","true",8.816
+"SKU-00032","Producto Smartphones 0032 Plus","Electrónica","Smartphones",4476.19,2539.23,"PZA","HomeStyle","Alemania","true",15.322
+"SKU-00033","Producto Infantiles 0033 Max","Libros","Infantiles",4608.82,2336.07,"LT","Samsung MX","Colombia","true",0.966
+"SKU-00034","Producto Técnicos 0034 Lite","Libros","Técnicos",3411.33,2078.74,"CAJA","Editorial Norte","Colombia","true",12.12
+"SKU-00035","Producto Cocina 0035 Plus","Hogar y Jardín","Cocina",609.24,343.31,"PAR","SportMax","China","true",18.577
+"SKU-00036","Producto Decoración 0036 Max","Hogar y Jardín","Decoración",691.43,240.36,"CAJA","HomeStyle","China","true",21.317
+"SKU-00037","Producto Natación 0037 Pro","Deportes","Natación",1942.36,914.22,"CAJA","Editorial Norte","EE.UU.","true",11.2
+"SKU-00038","Producto Hombre 0038 Max","Ropa y Moda","Hombre",430.11,152.53,"PAR","Apple MX","Alemania","true",21.716
+"SKU-00039","Producto Técnicos 0039 Max","Libros","Técnicos",277.56,204.7,"KG","Apple MX","EE.UU.","true",2.37
+"SKU-00040","Producto Congelados 0040 Pro","Alimentos","Congelados",125.83,40.94,"PAR","Zara Supply","EE.UU.","true",13.417
+"SKU-00041","Producto Congelados 0041 Lite","Alimentos","Congelados",4975.19,1632.24,"KG","HomeStyle","México","false",9.293
+"SKU-00042","Producto Cocina 0042 Lite","Hogar y Jardín","Cocina",1419.76,444.9,"PAR","SportMax","México","true",8.696
+"SKU-00043","Producto Ficción 0043 Lite","Libros","Ficción",2318.25,1098.54,"CAJA","Apple MX","Alemania","true",19.857
+"SKU-00044","Producto Técnicos 0044 Max","Libros","Técnicos",3377.11,1499.93,"KG","IKEA Supply","China","true",12.302
+"SKU-00045","Producto Decoración 0045 Plus","Hogar y Jardín","Decoración",2669.12,1401.94,"CAJA","Editorial Norte","México","false",5.716
+"SKU-00046","Producto Cámaras 0046 Max","Electrónica","Cámaras",2169.74,1520.32,"PZA","TechPro MX","México","false",7.861
+"SKU-00047","Producto Educativos 0047 Pro","Libros","Educativos",1898.47,648.9,"CAJA","SportMax","EE.UU.","true",5.331
+"SKU-00048","Producto Cámaras 0048 Max","Electrónica","Cámaras",2915.46,1162.86,"KG","ModaGlobal","Colombia","true",2.422
+"SKU-00049","Producto Decoración 0049 Lite","Hogar y Jardín","Decoración",1109.21,672.6,"KG","TechPro MX","Colombia","true",14.152
+"SKU-00050","Producto Natación 0050 Pro","Deportes","Natación",3153.23,2228.83,"CAJA","HomeStyle","EE.UU.","true",14.691

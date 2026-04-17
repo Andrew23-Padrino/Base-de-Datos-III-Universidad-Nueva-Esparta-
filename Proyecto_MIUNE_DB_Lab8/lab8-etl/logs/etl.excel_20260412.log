@@ -1,0 +1,2 @@
+2026-04-12 16:04:12 [INFO    ] etl.excel — Generando Excel histórico en data/excel/historico_ventas.xlsx
+2026-04-12 16:04:13 [INFO    ] etl.excel —   → Excel creado: 7 hojas, 158.5 KB
