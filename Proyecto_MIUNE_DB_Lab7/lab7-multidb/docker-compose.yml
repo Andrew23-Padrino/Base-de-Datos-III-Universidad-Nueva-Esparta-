@@ -1,0 +1,196 @@
+version: "3.9"
+
+# ============================================================
+#  docker-compose.yml — Lab 7: Multi-Database Integration
+#  Arquitectura: PostgreSQL (hub) ↔ MySQL ↔ MongoDB
+#  Red interna: multidb-net (bridge aislada, sin acceso externo)
+# ============================================================
+
+networks:
+  multidb-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16   # Subred fija para resolución predecible
+
+volumes:
+  pg_data:
+  mysql_data:
+  mongo_data:
+  pgadmin_data:
+
+services:
+
+  # ──────────────────────────────────────────────────────────
+  #  PostgreSQL 15 — Nodo HUB (coordina FDW)
+  #  Rol: Orquestador central, ejecuta queries federados,
+  #       aloja el schema principal de ventas + logging
+  # ──────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:15-alpine
+    container_name: pg_hub
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       shopdb
+      POSTGRES_USER:     pgadmin
+      POSTGRES_PASSWORD: pgSecret123!
+      # FDW requiere superusuario para CREATE EXTENSION
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+    ports:
+      - "5432:5432"         # Expuesto solo para DBeaver / psql local
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro   # Orden: 01_, 02_, 03_
+      - ./postgres/fdw:/fdw:ro                            # Scripts FDW separados
+    networks:
+      multidb-net:
+        ipv4_address: 172.28.1.10
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pgadmin -d shopdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    command: >
+      postgres
+        -c shared_preload_libraries=''
+        -c log_statement=ddl
+        -c log_min_duration_statement=500
+        -c max_connections=200
+
+  # ──────────────────────────────────────────────────────────
+  #  MySQL 8 — Base de datos de CLIENTES / CRM
+  #  Rol: Sistema CRM legado; expone datos de clientes y
+  #       segmentación que PostgreSQL consume vía FDW mysql_fdw
+  # ──────────────────────────────────────────────────────────
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_crm
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: mysqlRoot123!
+      MYSQL_DATABASE:      crm_db
+      MYSQL_USER:          crm_user
+      MYSQL_PASSWORD:      crmSecret456!
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql/init:/docker-entrypoint-initdb.d:ro
+    networks:
+      multidb-net:
+        ipv4_address: 172.28.1.20
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost",
+             "-u", "crm_user", "--password=crmSecret456!"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --sql_mode=STRICT_TRANS_TABLES,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO
+      --binlog-format=ROW
+      --log-bin=mysql-bin
+      --server-id=1
+
+  # ──────────────────────────────────────────────────────────
+  #  MongoDB 7 — Base de datos de EVENTOS / Analytics
+  #  Rol: Almacena eventos de comportamiento (clicks, vistas,
+  #       sesiones). PostgreSQL la consulta vía mongo_fdw
+  # ──────────────────────────────────────────────────────────
+  mongodb:
+    image: mongo:7.0
+    container_name: mongo_events
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mongoadmin
+      MONGO_INITDB_ROOT_PASSWORD: mongoSecret789!
+      MONGO_INITDB_DATABASE:      analytics_db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+      - ./mongo/init:/docker-entrypoint-initdb.d:ro
+    networks:
+      multidb-net:
+        ipv4_address: 172.28.1.30
+    healthcheck:
+      test: >
+        echo 'db.runCommand("ping").ok' |
+        mongosh localhost/admin
+          -u mongoadmin -p mongoSecret789! --quiet
+      interval: 15s
+      timeout: 10s
+      retries: 8
+
+  # ──────────────────────────────────────────────────────────
+  #  pgAdmin 4 — UI de administración (opcional, dev only)
+  # ──────────────────────────────────────────────────────────
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin_ui
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL:    admin@shopmetrics.local
+      PGADMIN_DEFAULT_PASSWORD: adminUI2024!
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - multidb-net
+    depends_on:
+      postgres:
+        condition: service_healthy
+    profiles:
+      - tools   # Iniciar solo con: docker compose --profile tools up
+
+  # ──────────────────────────────────────────────────────────
+  #  mongo-express — UI MongoDB (opcional, dev only)
+  # ──────────────────────────────────────────────────────────
+  mongo-express:
+    image: mongo-express:latest
+    container_name: mongo_ui
+    restart: unless-stopped
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: mongoadmin
+      ME_CONFIG_MONGODB_ADMINPASSWORD: mongoSecret789!
+      ME_CONFIG_MONGODB_SERVER:        mongodb
+      ME_CONFIG_BASICAUTH_USERNAME:    meadmin
+      ME_CONFIG_BASICAUTH_PASSWORD:    mepass123
+    ports:
+      - "8081:8081"
+    networks:
+      - multidb-net
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    profiles:
+      - tools
+
+# ──────────────────────────────────────────────────────────
+#  COMANDOS DE USO RÁPIDO
+# ──────────────────────────────────────────────────────────
+# Levantar solo las 3 BDs:
+#   docker compose up -d
+#
+# Levantar BDs + UIs de administración:
+#   docker compose --profile tools up -d
+#
+# Ver logs de un servicio:
+#   docker compose logs -f postgres
+#
+# Conectar a PostgreSQL:
+#   docker exec -it pg_hub psql -U pgadmin -d shopdb
+#
+# Conectar a MySQL:
+#   docker exec -it mysql_crm mysql -u crm_user -pcrmSecret456! crm_db
+#
+# Conectar a MongoDB:
+#   docker exec -it mongo_events mongosh -u mongoadmin -p mongoSecret789! analytics_db
+#
+# Ejecutar FDW setup (después de que los 3 contenedores estén healthy):
+#   docker exec -it pg_hub psql -U pgadmin -d shopdb -f /fdw/01_install_fdw.sql
+#   docker exec -it pg_hub psql -U pgadmin -d shopdb -f /fdw/02_mysql_fdw.sql
+#   docker exec -it pg_hub psql -U pgadmin -d shopdb -f /fdw/03_mongo_fdw.sql

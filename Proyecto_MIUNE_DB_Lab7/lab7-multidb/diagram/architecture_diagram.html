@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab 7 — Multi-Database Architecture Diagram</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #ffffff; --bg2: #f6f5f0; --text: #1a1a18; --text2: #6b6b66;
+    --border: rgba(0,0,0,0.12); --teal-50: #E1F5EE; --teal-600: #0F6E56;
+    --teal-800: #085041; --amber-50: #FAEEDA; --amber-600: #854F0B;
+    --coral-50: #FAECE7; --coral-600: #993C1D; --purple-50: #EEEDFE;
+    --purple-600: #534AB7; --purple-800: #3C3489;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1e1e1c; --bg2: #282825; --text: #e8e6dc; --text2: #9c9a92;
+      --border: rgba(255,255,255,0.12); --teal-50: #04342C; --teal-600: #5DCAA5;
+      --teal-800: #9FE1CB; --amber-50: #412402; --amber-600: #EF9F27;
+      --coral-50: #4A1B0C; --coral-600: #F0997B; --purple-50: #26215C;
+      --purple-600: #AFA9EC; --purple-800: #CECBF6;
+    }
+  }
+  body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text);
+         min-height: 100vh; display: flex; flex-direction: column;
+         align-items: center; padding: 40px 24px; }
+  h1 { font-size: 18px; font-weight: 500; margin-bottom: 6px; }
+  p  { font-size: 13px; color: var(--text2); margin-bottom: 32px; }
+  .card { background: var(--bg2); border: 1px solid var(--border);
+          border-radius: 16px; padding: 32px; max-width: 800px; width: 100%; }
+  svg { width: 100%; height: auto; }
+  .t  { font-family: system-ui,sans-serif; font-size: 14px; fill: var(--text); }
+  .ts { font-family: system-ui,sans-serif; font-size: 12px; fill: var(--text2); }
+  .th { font-family: system-ui,sans-serif; font-size: 14px; font-weight: 500; fill: var(--text); }
+  .node { cursor: pointer; }
+  .node:hover rect { opacity: 0.85; }
+</style>
+</head>
+<body>
+<h1>Lab 7 — Multi-Database Integration Architecture</h1>
+<p>PostgreSQL (hub) · MySQL CRM · MongoDB Analytics · FDW Federation · Sync Layer</p>
+<div class="card">
+<svg viewBox="0 0 740 640" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<!-- Docker network background -->
+<rect x="20" y="18" width="700" height="578" rx="18" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="7 4"/>
+<text class="ts" x="38" y="38">docker network: multidb-net  ·  172.28.0.0/16  ·  bridge driver</text>
+
+<!-- ── PostgreSQL HUB ── -->
+<g class="node">
+  <rect x="240" y="56" width="260" height="158" rx="14" fill="var(--teal-50)" stroke="var(--teal-600)" stroke-width="0.8"/>
+  <text class="th" x="370" y="86" text-anchor="middle">PostgreSQL 15  —  Hub</text>
+  <text class="ts" x="370" y="104" text-anchor="middle">172.28.1.10 : 5432  ·  shopdb</text>
+  <rect x="254" y="116" width="108" height="36" rx="7" fill="none" stroke="var(--teal-600)" stroke-width="0.5"/>
+  <text class="ts" x="308" y="134" text-anchor="middle" dominant-baseline="central">postgres_fdw</text>
+  <rect x="378" y="116" width="108" height="36" rx="7" fill="none" stroke="var(--teal-600)" stroke-width="0.5"/>
+  <text class="ts" x="432" y="134" text-anchor="middle" dominant-baseline="central">mongo_fdw</text>
+  <rect x="254" y="162" width="232" height="40" rx="7" fill="none" stroke="var(--teal-600)" stroke-width="0.5"/>
+  <text class="ts" x="370" y="182" text-anchor="middle" dominant-baseline="central">sync_log · customers_cache · events_cache</text>
+</g>
+
+<!-- FDW label blocks -->
+<rect x="190" y="260" width="90" height="20" rx="5" fill="var(--bg2)" stroke="var(--border)" stroke-width="0.5"/>
+<text class="ts" x="235" y="270" text-anchor="middle" dominant-baseline="central">mysql_fdw</text>
+<rect x="458" y="260" width="90" height="20" rx="5" fill="var(--bg2)" stroke="var(--border)" stroke-width="0.5"/>
+<text class="ts" x="503" y="270" text-anchor="middle" dominant-baseline="central">mongo_fdw</text>
+
+<!-- Arrows PG ↔ MySQL -->
+<path d="M300 214 L300 270 L175 270 L175 316" fill="none" stroke="#854F0B" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M185 316 L185 280 L310 280 L310 214" fill="none" stroke="#854F0B" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+
+<!-- Arrows PG ↔ MongoDB -->
+<path d="M440 214 L440 270 L563 270 L563 316" fill="none" stroke="#993C1D" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M553 316 L553 280 L430 280 L430 214" fill="none" stroke="#993C1D" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+
+<!-- ── MySQL ── -->
+<g class="node">
+  <rect x="56" y="316" width="228" height="150" rx="14" fill="var(--amber-50)" stroke="var(--amber-600)" stroke-width="0.8"/>
+  <text class="th" x="170" y="344" text-anchor="middle">MySQL 8  —  CRM</text>
+  <text class="ts" x="170" y="362" text-anchor="middle">172.28.1.20 : 3306  ·  crm_db</text>
+  <rect x="70" y="374" width="200" height="80" rx="7" fill="none" stroke="var(--amber-600)" stroke-width="0.5"/>
+  <text class="ts" x="170" y="394" text-anchor="middle" dominant-baseline="central">customers  (200)</text>
+  <text class="ts" x="170" y="412" text-anchor="middle" dominant-baseline="central">campaigns  (5)</text>
+  <text class="ts" x="170" y="430" text-anchor="middle" dominant-baseline="central">customer_campaigns  ·  tickets</text>
+</g>
+
+<!-- ── MongoDB ── -->
+<g class="node">
+  <rect x="456" y="316" width="228" height="150" rx="14" fill="var(--coral-50)" stroke="var(--coral-600)" stroke-width="0.8"/>
+  <text class="th" x="570" y="344" text-anchor="middle">MongoDB 7  —  Analytics</text>
+  <text class="ts" x="570" y="362" text-anchor="middle">172.28.1.30 : 27017  ·  analytics_db</text>
+  <rect x="470" y="374" width="200" height="80" rx="7" fill="none" stroke="var(--coral-600)" stroke-width="0.5"/>
+  <text class="ts" x="570" y="394" text-anchor="middle" dominant-baseline="central">events  (5 000+, TTL 90d)</text>
+  <text class="ts" x="570" y="412" text-anchor="middle" dominant-baseline="central">sessions  (200)</text>
+  <text class="ts" x="570" y="430" text-anchor="middle" dominant-baseline="central">product_views_hourly</text>
+</g>
+
+<!-- Vertical from PG to sync layer -->
+<line x1="370" y1="214" x2="370" y2="490" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+
+<!-- Sync to MySQL and Mongo (dashed) -->
+<path d="M242 530 L170 530 L170 468" fill="none" stroke="var(--border)" stroke-width="0.8" stroke-dasharray="3 3" marker-end="url(#arrow)"/>
+<path d="M498 530 L570 530 L570 468" fill="none" stroke="var(--border)" stroke-width="0.8" stroke-dasharray="3 3" marker-end="url(#arrow)"/>
+
+<!-- ── Sync Layer ── -->
+<g class="node">
+  <rect x="242" y="490" width="256" height="88" rx="12" fill="var(--purple-50)" stroke="var(--purple-600)" stroke-width="0.8"/>
+  <text class="th" x="370" y="516" text-anchor="middle">Sync Layer  —  PL/pgSQL</text>
+  <text class="ts" x="370" y="534" text-anchor="middle">sync_customers_from_mysql</text>
+  <text class="ts" x="370" y="552" text-anchor="middle">ingest_mongo_events</text>
+  <text class="ts" x="370" y="568" text-anchor="middle">run_full_sync  ·  sync_log (logging)</text>
+</g>
+
+<!-- Legend -->
+<line x1="42" y1="616" x2="82" y2="616" stroke="#854F0B" stroke-width="1.5"/>
+<text class="ts" x="88" y="620" dominant-baseline="central">FDW federation (real-time)</text>
+<line x1="260" y1="616" x2="300" y2="616" stroke="#854F0B" stroke-width="1" stroke-dasharray="4 3"/>
+<text class="ts" x="306" y="620" dominant-baseline="central">FDW result (read)</text>
+<line x1="446" y1="616" x2="486" y2="616" stroke="var(--border)" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text class="ts" x="492" y="620" dominant-baseline="central">Scheduled sync (CALL)</text>
+</svg>
+</div>
+</body>
+</html>
